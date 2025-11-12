@@ -1,26 +1,56 @@
 @import "tailwindcss";
 
 :root {
-  --background: #ffffff;
-  --foreground: #171717;
+  /* Soft bedtime palette */
+  --background: #faf8f3; /* Cream background */
+  --foreground: #2d3748; /* Navy text */
+  --lavender: #b794f6;
+  --navy: #2d3748;
+  --cream: #faf8f3;
+  --soft-purple: #e9d5ff;
+  --light-blue: #dbeafe;
 }
 
 @theme inline {
   --color-background: var(--background);
   --color-foreground: var(--foreground);
-  --font-sans: var(--font-geist-sans);
-  --font-mono: var(--font-geist-mono);
-}
-
-@media (prefers-color-scheme: dark) {
-  :root {
-    --background: #0a0a0a;
-    --foreground: #ededed;
-  }
+  --font-sans: var(--font-inter);
+  --font-whimsical: var(--font-comfortaa);
+  
+  /* Custom colors for StoryNest */
+  --color-navy: #2d3748;
+  --color-cream: #faf8f3;
+  --color-lavender: #b794f6;
+  --color-soft-purple: #e9d5ff;
+  --color-light-blue: #dbeafe;
 }
 
 body {
   background: var(--background);
   color: var(--foreground);
-  font-family: Arial, Helvetica, sans-serif;
+  font-family: var(--font-inter), system-ui, sans-serif;
+  min-height: 100vh;
+}
+
+/* Whimsical font for story titles */
+.font-whimsical {
+  font-family: var(--font-comfortaa), cursive;
+}
+
+/* Mobile responsiveness improvements */
+@media (max-width: 640px) {
+  body {
+    font-size: 16px; /* Prevent zoom on iOS */
+  }
+}
+
+/* Accessibility improvements */
+*:focus-visible {
+  outline: 2px solid var(--lavender);
+  outline-offset: 2px;
+}
+
+/* Smooth scrolling for better UX */
+html {
+  scroll-behavior: smooth;
 }
